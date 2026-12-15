@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SuperChess — 32 Superpowers & 1v1 Link Multiplayer</title>
+    <meta
+      name="description"
+      content="Draft 10 of 32 anime and tactical superpowers before each chess match. Play vs AI, locally, or 1v1 over a direct invite link."
+    />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/app.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <h1 class="brand-title">SuperChess</h1>
+          <p class="brand-sub">32 superpowers · 10-card loadout · 1v1 link</p>
+        </div>
+        <div class="topbar-controls">
+          <label class="sr-only" for="mode-select">Game mode</label>
+          <select id="mode-select" class="select-control" aria-label="Game mode">
+            <option value="ai-hard">vs AI (Tactician)</option>
+            <option value="ai-casual">vs AI (Casual)</option>
+            <option value="local">2 Players (Local)</option>
+            <option value="online">1v1 via Link</option>
+          </select>
+          <button id="btn-loadout" class="btn" type="button" hidden>Loadout</button>
+          <button id="btn-undo" class="btn" type="button" hidden>Undo</button>
+          <button id="btn-flip" class="btn" type="button" hidden>Flip</button>
+          <button id="btn-sound" class="btn" type="button" aria-pressed="true">Sound on</button>
+          <button id="btn-new" class="btn btn--primary" type="button" hidden>New match</button>
+        </div>
+      </header>
+
+      <!-- Pre-match 10-power Draft & 1v1 Link Setup -->
+      <section id="draft-view" class="draft-view" aria-labelledby="draft-heading">
+        <div id="online-banner" class="online-banner" hidden>
+          <div class="online-info">
+            <p id="online-status" class="online-status">Waiting for opponent...</p>
+            <p id="online-url" class="online-url measure"></p>
+          </div>
+          <div class="draft-actions">
+            <button id="btn-copy-link" class="btn btn--accent2" type="button" hidden>Copy link</button>
+            <button id="btn-cancel-online" class="btn" type="button">Cancel room</button>
+          </div>
+        </div>
+
+        <div class="draft-header">
+          <div>
+            <h2 id="draft-heading" class="draft-title">Draft your 10 superpowers</h2>
+            <p id="draft-sub" class="draft-sub">
+              Pick 10 abilities from 32 before the match starts. Piece-locked powers require that piece alive.
+            </p>
+          </div>
+          <div class="draft-actions">
+            <span id="draft-counter" class="draft-counter measure is-ready">10 / 10</span>
+            <button id="btn-draft-rec" class="btn" type="button">Recommended</button>
+            <button id="btn-draft-rand" class="btn" type="button">Random 10</button>
+            <button id="btn-draft-clear" class="btn" type="button">Clear</button>
+            <button id="btn-start-match" class="btn btn--primary" type="button">Start match</button>
+          </div>
+        </div>
+
+        <div class="draft-toolbar">
+          <div id="filter-tabs" class="filter-tabs" role="tablist" aria-label="Filter powers by piece">
+            <button type="button" class="filter-tab is-active" data-filter="all">All (32)</button>
+            <button type="button" class="filter-tab" data-filter="any">Any</button>
+            <button type="button" class="filter-tab" data-filter="p">Pawn</button>
+            <button type="button" class="filter-tab" data-filter="n">Knight</button>
+            <button type="button" class="filter-tab" data-filter="b">Bishop</button>
+            <button type="button" class="filter-tab" data-filter="r">Rook</button>
+            <button type="button" class="filter-tab" data-filter="q">Queen</button>
+            <button type="button" class="filter-tab" data-filter="k">King</button>
+          </div>
+          <label class="sr-only" for="draft-search">Search powers</label>
+          <input
+            id="draft-search"
+            class="text-input"
+            type="search"
+            placeholder="Search Hollow Purple, Za Warudo..."
+          />
+        </div>
+
+        <div id="draft-grid" class="draft-grid"></div>
+      </section>
+
+      <!-- Active Match Arena -->
+      <main id="arena-view" class="arena-view arena" hidden>
+        <section class="board-stage" aria-label="Chessboard">
+          <div id="top-player-bar" class="player-bar player-bar--black"></div>
+
+          <div class="board-frame ticks">
+            <div
+              id="board-grid"
+              class="board-grid"
+              role="grid"
+              aria-label="8 by 8 chess board"
+            ></div>
+          </div>
+
+          <div id="bottom-player-bar" class="player-bar player-bar--white"></div>
+        </section>
+
+        <aside class="hud-panel" aria-label="Game status and superpowers">
+          <div id="status-banner" class="well status-banner" role="status" aria-live="polite">
+            <h2 id="status-headline" class="status-headline">White to move</h2>
+            <p id="status-detail" class="status-detail">
+              +1 energy per move, +1 bonus on capture.
+            </p>
+          </div>
+
+          <section class="well" aria-labelledby="powers-heading">
+            <h2 id="powers-heading" class="section-head">
+              <span id="powers-title">Superpowers (10)</span>
+              <span id="powers-hint" class="section-hint">Click to arm</span>
+            </h2>
+            <div id="powers-list" class="powers-list"></div>
+          </section>
+
+          <section class="well" aria-labelledby="log-heading">
+            <h2 id="log-heading" class="section-head">
+              <span>Match log</span>
+              <span id="turn-counter" class="section-hint measure">Turn 1</span>
+            </h2>
+            <div id="log-wrap" class="log-table-wrap">
+              <p id="log-empty" class="log-empty">No moves played yet.</p>
+              <table id="log-table" class="log-table" hidden>
+                <thead>
+                  <tr>
+                    <th class="log-turn-num">#</th>
+                    <th>White</th>
+                    <th>Black</th>
+                  </tr>
+                </thead>
+                <tbody id="log-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <div
+      id="promo-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="promo-title"
+      hidden
+    >
+      <div class="modal-box">
+        <h2 id="promo-title" class="modal-title">Promote pawn</h2>
+        <div id="promo-grid" class="promo-grid"></div>
+      </div>
+    </div>
+
+    <noscript>
+      <div class="app-shell">
+        <p class="well">SuperChess requires JavaScript enabled to run the chess engine.</p>
+      </div>
+    </noscript>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

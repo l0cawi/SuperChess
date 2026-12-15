@@ -1,0 +1,69 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Rim (deal: manual) · rim: night · redesign: full · scope: app · v2.0.0 */
+/* Critique: Warm black instrument surface with Switzer 500 and Geist Mono measurements; zero radius, 1px hairlines, corner ticks on the board frame, orange (White) and sky-blue (Black) signals. */
+
+:root {
+  --color-paper: oklch(9% 0.008 75);
+  --color-paper-2: oklch(12.5% 0.009 75);
+  --color-paper-3: oklch(6.5% 0.007 75);
+
+  --color-ink: oklch(94% 0.010 80);
+  --color-ink-2: oklch(84% 0.011 80);
+  --color-muted: oklch(68% 0.012 80);
+  --color-muted-2: oklch(50% 0.010 80);
+
+  --color-rule: oklch(25% 0.010 78);
+  --color-rule-2: oklch(16% 0.009 78);
+
+  --color-accent: oklch(72% 0.17 45);
+  --color-accent-ink: oklch(10% 0.02 45);
+  --color-accent-2: oklch(74% 0.12 250);
+  --color-focus: oklch(78% 0.15 45);
+  --color-danger: oklch(62% 0.20 25);
+
+  /* Board squares & states derived from Rim palette */
+  --color-sq-light: oklch(24% 0.010 78);
+  --color-sq-dark: oklch(14% 0.009 75);
+  --color-sq-selected: oklch(42% 0.12 45);
+  --color-sq-last: oklch(28% 0.06 250);
+  --color-sq-check: oklch(38% 0.16 25);
+  --color-sq-target: oklch(34% 0.10 250);
+  --color-sq-fire: oklch(30% 0.14 25);
+  --color-sq-freeze: oklch(30% 0.09 235);
+
+  /* Piece inks */
+  --color-piece-white-fill: oklch(94% 0.014 80);
+  --color-piece-white-stroke: oklch(14% 0.01 75);
+  --color-piece-black-fill: oklch(16% 0.015 250);
+  --color-piece-black-stroke: oklch(76% 0.11 250);
+
+  --font-display: "Switzer", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --font-outlier: "Geist Mono", ui-monospace, monospace;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.5rem;
+
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+
+  --radius-card: 0;
+  --radius-pill: 0;
+  --rule-hair: 1px;
+  --shadow-card: none;
+
+  --tracking-display: -0.04em;
+  --display-weight: 500;
+
+  --dur-micro: 90ms;
+  --dur-short: 150ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --container-max: 84rem;
+}
